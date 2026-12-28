@@ -4,6 +4,9 @@ import { Icon } from './Icon';
 import { C } from './look';
 
 /** The tab bar is the phone's own. The page only says which tab is open and where something is new. */
+// The vote tab is the flame, so it glows in the flame's color, as on the site.
+const tint = (t: { s: string; on: boolean }) => (t.on ? (t.s === 'vote' ? C.hot : C.ice) : C.dim);
+
 export function Tabs({ tabs, covered, bottom, onGo, onCover }: { tabs: Tab[]; covered: boolean; bottom: number; onGo: (s: string) => void; onCover: () => void }) {
   return (
     <View style={[s.bar, { paddingBottom: bottom }]} accessibilityRole="tablist">
@@ -13,10 +16,10 @@ export function Tabs({ tabs, covered, bottom, onGo, onCover }: { tabs: Tab[]; co
           {({ pressed }) => (
             <>
               <View style={pressed && s.down}>
-                <Icon name={t.s} color={t.on ? C.ice : C.dim} />
+                <Icon name={t.s} color={tint(t)} />
                 {t.dot && <View style={s.dot} />}
               </View>
-              <Text style={[s.word, { color: t.on ? C.ice : C.dim }]} maxFontSizeMultiplier={1.3} numberOfLines={1}>{t.t}</Text>
+              <Text style={[s.word, { color: tint(t) }]} maxFontSizeMultiplier={1.3} numberOfLines={1}>{t.t}</Text>
             </>
           )}
         </Pressable>

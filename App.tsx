@@ -73,6 +73,9 @@ function Main() {
   const onMessage = (e: WebViewMessageEvent) => { if (!ours(e.nativeEvent.url)) return; const m = read(e.nativeEvent.data); if (m) handle(m); };
   const fail = (why: 'signal' | 'down') => { ready.current = false; setBusy(false); setLost(why); setTabs(START); SplashScreen.hideAsync().catch(() => {}); };
 
+  // The page came but never said hello: say so and offer another try. If it turns up late, it still opens.
+  useEffect(() => { if (!asked) return; const t = setTimeout(() => { if (!ready.current) fail('signal'); }, 15000); return () => clearTimeout(t); }, [asked, round]);
+
   return (
     <View style={[s.all, { paddingTop: inset.top }]}>
       <StatusBar style="light" />
@@ -94,7 +97,7 @@ function Main() {
             onContentProcessDidTerminate={() => retry()}
             onRenderProcessGone={() => retry()}
             sharedCookiesEnabled thirdPartyCookiesEnabled={false} domStorageEnabled
-            setSupportMultipleWindows={false} allowsBackForwardNavigationGestures allowsLinkPreview={false} pullToRefreshEnabled refreshControlLightMode
+            setSupportMultipleWindows={false} allowsBackForwardNavigationGestures allowsLinkPreview={false} pullToRefreshEnabled={!sheet} refreshControlLightMode
             keyboardDisplayRequiresUserAction={false} hideKeyboardAccessoryView
             automaticallyAdjustContentInsets={false} contentInsetAdjustmentBehavior="never" overScrollMode="never"
             webviewDebuggingEnabled={__DEV__}

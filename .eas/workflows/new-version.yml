@@ -1,0 +1,17 @@
+# A new iPhone version: built by Expo, then sent to TestFlight. Started by hand (expo.dev, Workflows) or by Claude.
+name: New iPhone version
+on:
+  workflow_dispatch: {}
+jobs:
+  build_ios:
+    name: Build
+    type: build
+    params:
+      platform: ios
+      profile: production
+  submit_ios:
+    name: Send to TestFlight
+    needs: [build_ios]
+    type: submit
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
