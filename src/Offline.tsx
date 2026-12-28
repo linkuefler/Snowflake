@@ -10,7 +10,7 @@ export function Offline({ down, busy, onRetry }: { down: boolean; busy: boolean;
   const { games = [], at = 0 } = kept();
   return (
     <ScrollView style={s.all} contentContainerStyle={s.in}>
-      <Flake size={52} color={C.ice} />
+      <Flake size={52} color={C.ice} hot={C.hot} />
       <Text style={s.h} accessibilityRole="header">{down ? 'Injury timeout' : 'No signal'}</Text>
       <Text style={s.p}>{down ? 'The site is down for a moment. Your votes and comments are safe.' : 'Check your connection. Your votes and comments are safe.'}</Text>
       <Pressable style={({ pressed }) => [s.btn, (pressed || busy) && s.off]} onPress={onRetry} disabled={busy} accessibilityRole="button" accessibilityState={{ busy }}>

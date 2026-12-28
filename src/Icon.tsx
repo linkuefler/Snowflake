@@ -19,13 +19,15 @@ export function Icon({ name, color, size = 24 }: { name: string; color: string; 
     </Svg>
   );
 }
-const ARM = 'M32 32V8M32 18l-6.500-5.600M32 18l6.500-5.600';
-export function Flake({ size, color }: { size: number; color: string }) {
+// The logo, as on the site: five arms of ice for faith, one of fire for the roast.
+const ARM = 'M29.75 31.45l4.5 0 0-15.55 5.98-3.45 1.76-3.05 -2.74-1.58 -5 2.88 0-5.77 -2.25-1.29 -2.25 1.29 0 5.77 -5-2.88 -2.74 1.58 1.76 3.05 5.98 3.45z', FIRE = 'M34.25 23.48l0-7.58 5.98-3.45 1.76-3.05 -2.74-1.58 -5 2.88 0-5.77 -2.25-1.29 -2.25 1.29 0 5.77 -5-2.88 -2.74 1.58 1.76 3.05 5.98 3.45 0 7.58 2.25 1.3z';
+export function Flake({ size, color, hot }: { size: number; color: string; hot: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
-      <G stroke={color} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none">
-        {[0, 60, 120, 180, 240, 300].map(a => <Path key={a} d={ARM} transform={`rotate(${a} 32 32)`} />)}
+      <G fill={color} stroke={color} strokeWidth={1.1} strokeLinejoin="round">
+        {[0, 120, 180, 240, 300].map(a => <Path key={a} d={ARM} transform={`rotate(${a} 32 32)`} />)}
       </G>
+      <Path d={FIRE} transform="rotate(60 32 32)" fill={hot} stroke={hot} strokeWidth={1.1} strokeLinejoin="round" />
     </Svg>
   );
 }
